@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heated Rivalry | Which Character Are You?</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(135deg,#000000,#3b0000);
+  color:#fff;
+}
+header{
+  padding:30px;
+  text-align:center;
+  background:linear-gradient(135deg,#5c0000,#9b111e);
+}
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:30px;
+  background:rgba(0,0,0,0.75);
+  border-radius:16px;
+  border:1px solid #5c0000;
+}
+.question{margin-bottom:25px;}
+label{
+  display:block;
+  margin:8px 0;
+  padding:12px;
+  background:rgba(60,0,0,0.8);
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+label:hover{background:rgba(120,0,0,0.9);}
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  font-size:1.1rem;
+  background:#9b111e;
+  color:#fff;
+  cursor:pointer;
+}
+button:hover{background:#c4162a;}
+#resultBox{
+  margin-top:30px;
+  padding:20px;
+  text-align:center;
+  background:rgba(60,0,0,0.9);
+  border-radius:16px;
+  border:1px solid #5c0000;
+  display:none; /* Başta gizli */
+}
+#resultBox img{
+  width:200px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Heated Rivalry</h1>
+  <p>Which character are you?</p>
+</header>
+
+<div class="container" id="quiz"></div>
+
+<!-- Sonuç kutusu -->
+<div class="container" id="resultBox"></div>
+
+<script>
+const characters = {
+  ilya:{name:'Ilya Rozanov', img:'https://via.placeholder.com/300x400?text=Ilya', desc:'Calm, intelligent, and dangerously confident.'},
+  shane:{name:'Shane Hollander', img:'https://static.wikia.nocookie.net/game-changers-series/images/8/8e/Shane_Casting.jpg/revision/latest/scale-to-width/360?cb=20251205085217', desc:'Disciplined, ambitious, and obsessed with control.'}
+};
+
+const questions = [
+  {text:'Does rivalry motivate you?', map:{yes:{ilya:2,shane:2}, no:{ilya:1,shane:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you perform better under pressure?', map:{yes:{shane:2,ilya:1}, no:{ilya:2,shane:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you like to plan and strategize?', map:{yes:{ilya:2,shane:1}, no:{shane:2,ilya:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Is winning everything to you?', map:{yes:{shane:2,ilya:1}, no:{ilya:2,shane:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you stay calm in tense situations?', map:{yes:{ilya:2,shane:1}, no:{shane:2,ilya:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you enjoy taking risks?', map:{yes:{ilya:2,shane:1}, no:{shane:2,ilya:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you prefer to control the situation?', map:{yes:{shane:2,ilya:1}, no:{ilya:2,shane:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you follow rules strictly?', map:{yes:{shane:2,ilya:1}, no:{ilya:2,shane:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you adapt quickly to unexpected changes?', map:{yes:{ilya:2,shane:1}, no:{shane:2,ilya:1}, maybe:{ilya:1,shane:1}}},
+  {text:'Do you enjoy being the center of attention?', map:{yes:{shane:2,ilya:1}, no:{ilya:2,shane:1}, maybe:{ilya:1,shane:1}}}
+];
+
+
+const quiz=document.getElementById('quiz');
+let html='';
+
+// Soruları oluştur
+questions.forEach((q,i)=>{
+  html+=`<div class="question"><h3>${i+1}. ${q.text}</h3>`;
+  ['yes','no','maybe'].forEach(opt=>{
+    html+=`<label><input type="radio" name="q${i}" value="${opt}"> ${opt.toUpperCase()}</label>`;
+  });
+  html+='</div>';
+});
+
+html+='<button onclick="showResult()">Show Result</button>';
+quiz.innerHTML=html;
+
+// Sonucu göster
+function showResult(){
+  const scores = {ilya:0, shane:0};
+
+  questions.forEach((q,i)=>{
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if(!selected) return;
+    const effects = q.map[selected.value];
+    for(const c in effects){ scores[c] += effects[c]; }
+  });
+
+  const winner = scores.ilya >= scores.shane ? 'ilya' : 'shane';
+  const c = characters[winner];
+
+  const resultBox = document.getElementById('resultBox');
+  resultBox.style.display='block';
+  resultBox.innerHTML = `
+    <img src="${c.img}" alt="${c.name}">
+    <h2>${c.name}</h2>
+    <p>${c.desc}</p>
+  `;
+}
+</script>
+
+</body>
+</html>
